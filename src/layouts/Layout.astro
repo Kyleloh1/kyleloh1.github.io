@@ -49,13 +49,6 @@ const pages = [
 
     <link rel="icon" href="/favicon-32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
-    />
   </head>
 
   <body>
@@ -63,7 +56,7 @@ const pages = [
 
     <header class="site-header">
       <div class="header-inner">
-        <a class="wordmark" href="/">Kyle Loh<span aria-hidden="true">.</span></a>
+        <a class="wordmark" href="/">Kyle Loh</a>
         <nav class="site-nav" aria-label="Primary">
           {sections.map((item) => <a href={item.href}>{item.label}</a>)}
           {pages.map((item) => (
