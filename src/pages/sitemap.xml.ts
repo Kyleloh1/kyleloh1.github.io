@@ -3,7 +3,7 @@ import type { APIRoute } from 'astro';
 const routes = ['/', '/blogs', '/teaching'];
 
 export const GET: APIRoute = ({ site }) => {
-  const origin = site ?? new URL('https://kyleloh1.github.io');
+  const origin = site ?? new URL('https://kyledloh.com');
   const urls = routes
     .map((route) => `  <url><loc>${new URL(route, origin).href}</loc></url>`)
     .join('\n');

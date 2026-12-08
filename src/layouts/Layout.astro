@@ -11,11 +11,11 @@ interface Props {
 const {
   title,
   noindex = false,
-  description = 'Kyle Loh, applied mathematics at Florida Atlantic University. Rigorous numerics for optimizers, conformal inference, and the mathematical foundations of machine learning.',
+  description = 'Kyle Loh, applied mathematics at Florida Atlantic University. Deep learning optimization dynamics and conformal inference.',
 } = Astro.props;
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://kyleloh1.github.io');
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://kyledloh.com');
 
 const sections = [
   { href: '/#about', label: 'About' },

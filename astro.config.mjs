@@ -4,6 +4,6 @@ import icon from 'astro-icon';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://kyleloh1.github.io',
+  site: 'https://kyledloh.com',
   integrations: [icon()],
 });

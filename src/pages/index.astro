@@ -24,9 +24,10 @@ interface Publication {
 const publications: Publication[] = [
   {
     title: 'The Dynamics of RMSProp Beyond the Stability Threshold',
-    authors: '<span class="me">Kyle Loh</span>, J.D. Mireles James, Zhenghao Xu, Molei Tao',
-    venue: 'arXiv preprint, 2026',
+    authors: '<span class="me">Kyle Loh</span>, Jason Mireles-James, Molei Tao, Zhenghao Xu',
+    venue: 'arXiv preprint, 2026. Submitted to SIAM Journal on Applied Dynamical Systems.',
     link: 'https://arxiv.org/abs/2610.30078',
+    code: 'https://github.com/Kyleloh1/rmsprop-beyond-stability',
     figure: rmspropBifurcation,
     alt: 'RMSProp bifurcation diagram and finite-time Lyapunov exponent as the learning rate increases, with two enlarged parameter windows.',
   },
@@ -77,12 +78,12 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Kyle Loh',
-  url: 'https://kyleloh1.github.io/',
+  url: 'https://kyledloh.com/',
   jobTitle: 'Joint B.S.–M.S. student in Applied Mathematics',
   affiliation: { '@type': 'CollegeOrUniversity', name: 'Florida Atlantic University' },
   knowsAbout: [
     'Applied mathematics',
-    'Rigorous numerics',
+    'Deep learning optimization dynamics',
     'Dynamical systems',
     'Conformal inference',
     'Machine learning theory',
@@ -98,12 +99,12 @@ const jsonLd = {
 <Layout title="Kyle Loh | Applied Mathematics">
   <section class="intro" id="about" aria-labelledby="intro-title">
     <div class="intro-copy">
-      <p class="eyebrow">Applied Mathematics</p>
       <h1 id="intro-title">Kyle Loh</h1>
       <p set:html={about} />
       <p class="intro-research">
-        My research focuses on the mathematical foundations of machine learning, and on using those
-        foundations to build better algorithms.
+        I'm interested in the theory of deep learning from a dynamical systems perspective, especially
+        how optimization algorithms behave during training. I also work on statistical inference,
+        through conformal methods for novelty detection.
       </p>
       <div class="intro-links" aria-label="Academic and social profiles">
         {social.map((item) => (
@@ -133,34 +134,36 @@ const jsonLd = {
     </div>
     <article class="research-topic research-feature">
       <div>
-        <h3>Rigorous numerics for optimizers</h3>
+        <h3>Deep learning optimization dynamics</h3>
         <p>
-          I use computer-assisted proofs to study quasiperiodic and chaotic structures, and routes to chaos,
-          in adaptive optimizers such as RMSProp and Adam. My goal is to understand which mechanisms in an
-          adaptive optimizer drive chaotic behavior.
-        </p>
-        <p>
-          Our recent RMSProp paper proves that, for positive-definite quadratic losses, trajectories
-          eventually enter a compact trapping region even when the learning rate makes the minimizer
-          unstable. We derive explicit bounds on this region and use numerical continuation to study
-          invariant circles, tori, and chaotic motion within it.
+          I'm interested in what optimization algorithms do when the learning rate is too large for them to
+          converge, and in how hyperparameters shape their long-term behavior. Some of the work I've done
+          includes investigating periodic orbits, normally hyperbolic invariant manifolds, and chaotic
+          attractors that the parameters trace out under RMSProp and Adam.
         </p>
         <div class="resource-links">
           <a href="https://arxiv.org/abs/2610.30078" target="_blank" rel="noopener">RMSProp paper <span aria-hidden="true">↗</span></a>
-          <a href="https://kyleloh1.github.io/RMSProp/" target="_blank" rel="noopener">RMSProp visualizer <span aria-hidden="true">↗</span></a>
-          <a href="https://kyleloh1.github.io/Adam/" target="_blank" rel="noopener">Adam visualizer <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/Kyleloh1/rmsprop-beyond-stability" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+          <a href="https://kyledloh.com/RMSProp/" target="_blank" rel="noopener">RMSProp visualizer <span aria-hidden="true">↗</span></a>
+          <a href="https://kyledloh.com/Adam/" target="_blank" rel="noopener">Adam visualizer <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <figure class="research-figure">
-        <a href={rmspropBifurcation.src} target="_blank" rel="noopener" aria-label="View RMSProp bifurcation figure at full size">
-          <Image
-            src={rmspropBifurcation}
-            alt="RMSProp bifurcation diagram and finite-time Lyapunov exponent as the learning rate increases, with two enlarged parameter windows."
-            width={1200}
-            loading="lazy"
-          />
-        </a>
-        <figcaption>RMSProp dynamics as the learning rate increases.</figcaption>
+        <video
+          controls
+          muted
+          loop
+          playsinline
+          preload="none"
+          width="1280"
+          height="640"
+          poster="/media/rmsprop-doubling-poster.webp"
+          aria-label="Movie of the RMSProp parameters as the learning rate increases. A closed curve doubles repeatedly and becomes a chaotic band."
+        >
+          <source src="/media/rmsprop-doubling.mp4" type="video/mp4" />
+          <a href="/media/rmsprop-doubling.mp4">Download the movie (MP4, 1.7 MB)</a>
+        </video>
+        <figcaption>RMSProp parameters as the learning rate increases (numerical computation).</figcaption>
       </figure>
     </article>
     <article class="research-topic research-text">

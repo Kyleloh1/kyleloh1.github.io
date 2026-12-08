@@ -89,10 +89,12 @@ p + p { margin-top: 1rem; }
 .research-topic p { font-size: 0.95rem; }
 .research-figure { min-width: 0; }
 .research-figure a { display: block; }
-.research-figure img { width: 100%; border-radius: 3px; }
+.research-figure img, .research-figure video { display: block; width: 100%; height: auto; border-radius: 3px; }
 .research-figure figcaption { color: var(--muted); font-size: 0.75rem; margin-top: 0.5rem; text-align: center; }
 .research-topic .resource-links { margin-top: 1rem; }
-.research-text { max-width: 48rem; }
+/* Text-only topics keep the same column width as the text beside the figure. */
+.research-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); column-gap: 2.5rem; }
+.research-text > * { grid-column: 1; }
 
 /* Figure-led publication and writing lists. */
 .entry { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); align-items: center; gap: 2rem; padding-block: 0.5rem 1.75rem; }
@@ -144,9 +146,11 @@ p + p { margin-top: 1rem; }
   .profile-email { font-size: 0.75rem; }
   .research-feature { grid-template-columns: 1fr; gap: 1.5rem; }
   .research-figure { max-width: 34rem; }
+  .research-text { grid-template-columns: 1fr; }
   .entry, .writing-entry { grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem; }
 }
 @media (max-width: 36rem) {
+  .research-figure video { aspect-ratio: 1; object-fit: cover; object-position: right; }
   .header-inner { display: block; margin-inline: 1.25rem; }
   .site-nav { justify-content: flex-start; gap: 0.15rem 0.85rem; margin-top: 0.5rem; }
   .site-nav a { font-size: 0.76rem; }
